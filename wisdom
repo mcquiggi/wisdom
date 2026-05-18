@@ -123,7 +123,7 @@ def generateSentence(topic):
     try:
         pattern=sentencePool[topic][patternNumber]
     except IndexError:
-        print 'Contact the Guru, we have run out of patterns.'   
+        print ("Contact the Guru, we have run out of patterns.")   
     pattern=insertSpaceBeforePunctuation(pattern)
     pattern=pattern.split()
     removeSentenceFromPool(topic, patternNumber)
@@ -153,27 +153,27 @@ def main(argv):
     try:
         opts, args = getopt.getopt(argv,"hv",[])
     except getopt.GetoptError:
-        print 'wisdom.py -h -v'
+        print ("wisdom.py -h -v")
         sys.exit(2)
     for opt, arg in opts:
         if opt == '-h':
-            print 'wisdom.py -h -v'
+            print ("wisdom.py -h -v")
             sys.exit()
         elif opt in ("-v"):
-            print 'Converted BS Generator'
-            print 'Version 1.0\n'
+            print ("Converted BS Generator")
+            print ("Version 1.1\n")
 
     # Generate some profound BS:       
     sentencePool=initializeSentencePool()
     sentenceTopic = 0;
-    print generateText(1, sentenceTopic), '\n'
-    print generateText(2, sentenceTopic), '\n'
+    print (generateText(1, sentenceTopic), '\n')
+    print (generateText(2, sentenceTopic), '\n')
     sentenceTopic = randomInt(len(sentencePool)-2)
-    print generateText(1, sentenceTopic), '\n'
+    print (generateText(1, sentenceTopic), '\n')
     sentenceTopic = randomInt(len(sentencePool))
-    print generateText(3, sentenceTopic), '\n'
+    print (generateText(3, sentenceTopic), '\n')
     sentenceTopic = randomInt(len(sentencePool))
-    print generateText(1, sentenceTopic), '\n'
+    print (generateText(1, sentenceTopic), '\n')
 
 if __name__ == "__main__":
    main(sys.argv[1:])
